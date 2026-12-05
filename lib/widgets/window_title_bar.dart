@@ -3,7 +3,8 @@ import 'package:window_manager/window_manager.dart';
 
 import '../core/theme.dart';
 
-/// Custom Windows title bar: drag area + minimize / maximize / close.
+/// Custom Windows title bar: logo + title, drag area,
+/// minimize / maximize / close buttons.
 class WindowTitleBar extends StatelessWidget {
   const WindowTitleBar({super.key});
 
@@ -30,13 +31,20 @@ class WindowTitleBar extends StatelessWidget {
                 padding: const EdgeInsets.only(left: 14),
                 child: Align(
                   alignment: Alignment.centerLeft,
-                  child: Text(
-                    'Simple Do',
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w500,
-                      color: context.mutedColor,
-                    ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Image.asset('assets/icon/app_icon.png', width: 16, height: 16),
+                      const SizedBox(width: 8),
+                      Text(
+                        'Simple Do',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                          color: context.mutedColor,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
