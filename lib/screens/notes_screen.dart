@@ -64,75 +64,88 @@ class _NotesScreenState extends State<NotesScreen> {
           // ---- editor
           SizedBox(
             width: 300,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 14),
-                  decoration: BoxDecoration(
-                    color: AppColors.lavender,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: TextField(
-                    controller: _title,
-                    cursorColor: Colors.black87,
-                    style: const TextStyle(
+            child: Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: AppColors.cardSurface(context.panelColor),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(
+                  color: AppColors.accent.withValues(alpha: 0.30),
+                ),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    child: TextField(
+                      controller: _title,
+                      cursorColor: context.textColor,
+                      style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
-                        color: Colors.black87),
-                    decoration: const InputDecoration(
-                      border: InputBorder.none,
-                      hintText: 'Title:',
-                      hintStyle: TextStyle(fontSize: 13, color: Colors.black54),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                Expanded(
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 14),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: TextField(
-                      controller: _body,
-                      maxLines: null,
-                      expands: true,
-                      textAlignVertical: TextAlignVertical.top,
-                      cursorColor: Colors.black87,
-                      style: const TextStyle(fontSize: 13, color: Colors.black87),
-                      decoration: const InputDecoration(
+                        color: context.textColor,
+                      ),
+                      decoration: InputDecoration(
                         border: InputBorder.none,
-                        hintText: 'Note:',
-                        hintStyle:
-                            TextStyle(fontSize: 13, color: Colors.black54),
-                        contentPadding: EdgeInsets.symmetric(vertical: 14),
+                        hintText: 'Title:',
+                        hintStyle: TextStyle(
+                          fontSize: 13,
+                          color: context.mutedColor,
+                        ),
                       ),
                     ),
                   ),
-                ),
-                const SizedBox(height: 12),
-                Row(
-                  children: [
-                    Expanded(
-                      child: _ActionButton(
-                        label: _editingId == null ? 'Clear' : 'Cancel',
-                        color: AppColors.peach,
-                        onPressed: _clear,
+                  Divider(
+                    height: 1,
+                    color: AppColors.accent.withValues(alpha: 0.28),
+                  ),
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                      child: TextField(
+                        controller: _body,
+                        maxLines: null,
+                        expands: true,
+                        textAlignVertical: TextAlignVertical.top,
+                        cursorColor: context.textColor,
+                        style:
+                            TextStyle(fontSize: 13, color: context.textColor),
+                        decoration: InputDecoration(
+                          border: InputBorder.none,
+                          hintText: 'Note:',
+                          hintStyle: TextStyle(
+                            fontSize: 13,
+                            color: context.mutedColor,
+                          ),
+                          contentPadding:
+                              const EdgeInsets.symmetric(vertical: 14),
+                        ),
                       ),
                     ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: _ActionButton(
-                        label: _editingId == null ? 'Add' : 'Update',
-                        color: AppColors.cyan,
-                        onPressed: _submit,
+                  ),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _ActionButton(
+                          label: _editingId == null ? 'Clear' : 'Cancel',
+                          color: AppColors.accent,
+                          onPressed: _clear,
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-              ],
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: _ActionButton(
+                          label: _editingId == null ? 'Add' : 'Update',
+                          color: AppColors.accent,
+                          onPressed: _submit,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
           const SizedBox(width: 20),
@@ -193,7 +206,7 @@ class _ActionButton extends StatelessWidget {
       onPressed: onPressed,
       style: FilledButton.styleFrom(
         backgroundColor: color,
-        foregroundColor: Colors.black87,
+        foregroundColor: Colors.white,
         minimumSize: const Size.fromHeight(40),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       ),
