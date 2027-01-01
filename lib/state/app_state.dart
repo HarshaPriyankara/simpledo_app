@@ -21,6 +21,7 @@ class AppState extends ChangeNotifier {
   static const _kUserName = 'user_name';
   static const _kDark = 'is_dark';
   static const _kBackgroundImage = 'background_image_path';
+  static const _kLightForeground = 'light_foreground';
 
   List<Task> _tasks = [];
   List<Project> _projects = [];
@@ -28,6 +29,7 @@ class AppState extends ChangeNotifier {
   String _userName = 'Harsha';
   bool _isDark = true;
   String? _backgroundImagePath;
+  bool _isLightForeground = true;
   String? _selectedProjectId;
 
   // ---------------------------------------------------------------- getters
@@ -36,6 +38,7 @@ class AppState extends ChangeNotifier {
   String get userName => _userName;
   bool get isDark => _isDark;
   String? get backgroundImagePath => _backgroundImagePath;
+  bool get isLightForeground => _isLightForeground;
   String? get selectedProjectId => _selectedProjectId;
 
   Project? get selectedProject => projectById(_selectedProjectId ?? '');
@@ -91,6 +94,7 @@ class AppState extends ChangeNotifier {
     _userName = _storage.getString(_kUserName) ?? _userName;
     _isDark = _storage.getBool(_kDark) ?? _isDark;
     _backgroundImagePath = _storage.getString(_kBackgroundImage);
+    _isLightForeground = _storage.getBool(_kLightForeground) ?? true;
 
     _projects =
         (_storage.readList(_kProjects) ?? []).map(Project.fromJson).toList();
@@ -230,6 +234,12 @@ class AppState extends ChangeNotifier {
   void toggleTheme() {
     _isDark = !_isDark;
     _storage.setBool(_kDark, _isDark);
+    notifyListeners();
+  }
+
+  void toggleForegroundColor() {
+    _isLightForeground = !_isLightForeground;
+    _storage.setBool(_kLightForeground, _isLightForeground);
     notifyListeners();
   }
 

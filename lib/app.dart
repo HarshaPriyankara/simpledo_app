@@ -19,8 +19,12 @@ class TodoApp extends StatelessWidget {
           debugShowCheckedModeBanner: false,
           title: 'SimpleDo',
           themeMode: AppScope.of(context).isDark ? ThemeMode.dark : ThemeMode.light,
-          theme: AppTheme.light,
-          darkTheme: AppTheme.dark,
+          theme: AppTheme.light.copyWith(
+            extensions: [AppForeground(isLight: state.isLightForeground)],
+          ),
+          darkTheme: AppTheme.dark.copyWith(
+            extensions: [AppForeground(isLight: state.isLightForeground)],
+          ),
           home: const AppShell(),
         ),
       ),

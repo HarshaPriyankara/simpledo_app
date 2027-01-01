@@ -64,6 +64,13 @@ class _TopBarActionsState extends State<TopBarActions> {
         ),
         const SizedBox(width: 12),
         IconButton(
+          tooltip: state.isLightForeground
+              ? 'Switch text and icons to black'
+              : 'Switch text and icons to white',
+          onPressed: state.toggleForegroundColor,
+          icon: Icon(Icons.contrast, color: context.textColor),
+        ),
+        IconButton(
           tooltip: 'Notifications',
           onPressed: () => _showOverdue(overdue),
           icon: Badge(

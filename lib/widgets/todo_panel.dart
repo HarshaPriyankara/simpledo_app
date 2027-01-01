@@ -47,6 +47,7 @@ class _TodoPanelState extends State<TodoPanel> {
   Widget build(BuildContext context) {
     final state = AppScope.of(context);
     final tasks = state.visibleTasks;
+    final inputForeground = context.isDark ? Colors.white : Colors.black87;
     final target = state.selectedProject ??
         (state.projects.isEmpty ? null : state.projects.first);
 
@@ -60,7 +61,7 @@ class _TodoPanelState extends State<TodoPanel> {
               style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.bold,
-                color: context.mutedColor,
+                color: context.textColor,
               ),
             ),
             const SizedBox(width: 8),
@@ -74,6 +75,7 @@ class _TodoPanelState extends State<TodoPanel> {
             const Spacer(),
             if (state.completedCount > 0)
               TextButton(
+                style: TextButton.styleFrom(foregroundColor: context.textColor),
                 onPressed: state.clearCompleted,
                 child: const Text('Clear done', style: TextStyle(fontSize: 12)),
               ),
@@ -84,9 +86,11 @@ class _TodoPanelState extends State<TodoPanel> {
         Container(
           padding: const EdgeInsets.only(left: 12, right: 2),
           decoration: BoxDecoration(
-            color: context.panelColor,
+            color: AppColors.cardSurface(context.panelColor),
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: context.borderColor),
+            border: Border.all(
+              color: AppColors.accent.withValues(alpha: 0.38),
+            ),
           ),
           child: Row(
             children: [
@@ -94,12 +98,14 @@ class _TodoPanelState extends State<TodoPanel> {
                 child: TextField(
                   controller: _controller,
                   onSubmitted: (_) => _submit(),
-                  style: TextStyle(fontSize: 13, color: context.textColor),
+                  style: TextStyle(fontSize: 13, color: inputForeground),
                   decoration: InputDecoration(
                     border: InputBorder.none,
                     hintText: 'Add to ${target?.name ?? 'project'}…',
-                    hintStyle:
-                        TextStyle(fontSize: 13, color: context.mutedColor),
+                    hintStyle: TextStyle(
+                      fontSize: 13,
+                      color: inputForeground.withValues(alpha: 0.72),
+                    ),
                   ),
                 ),
               ),
@@ -109,7 +115,7 @@ class _TodoPanelState extends State<TodoPanel> {
                 icon: Icon(
                   Icons.event,
                   size: 20,
-                  color: _dueDate == null ? context.mutedColor : AppColors.accent,
+                  color: _dueDate == null ? inputForeground : AppColors.accent,
                 ),
               ),
               IconButton(

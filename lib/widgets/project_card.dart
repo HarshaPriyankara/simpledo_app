@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../core/theme.dart';
 import '../models/project.dart';
 
 /// Coloured "All Main work" card with counts and a progress ring.
@@ -29,7 +30,7 @@ class ProjectCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: Color(project.colorValue),
+      color: AppColors.cardSurface(Color(project.colorValue)),
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(14),

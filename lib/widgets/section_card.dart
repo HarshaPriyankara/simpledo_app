@@ -13,7 +13,7 @@ class SectionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: context.panelColor,
+      color: AppColors.cardSurface(context.panelColor),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(14),
         side: BorderSide(color: context.borderColor),

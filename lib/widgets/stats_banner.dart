@@ -22,8 +22,11 @@ class StatsBanner extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(14),
-        gradient: const LinearGradient(
-          colors: [AppColors.bannerStart, AppColors.bannerEnd],
+        gradient: LinearGradient(
+          colors: [
+            AppColors.bannerStart.withValues(alpha: 0.88),
+            AppColors.bannerEnd.withValues(alpha: 0.88),
+          ],
         ),
       ),
       child: Row(
@@ -51,7 +54,7 @@ class _StatCard extends StatelessWidget {
       width: 92,
       padding: const EdgeInsets.symmetric(vertical: 10),
       decoration: BoxDecoration(
-        color: AppColors.statCard,
+        color: AppColors.statCard.withValues(alpha: 0.84),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(

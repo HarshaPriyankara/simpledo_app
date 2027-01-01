@@ -15,6 +15,13 @@ class AppColors {
   static const cyan = Color(0xFF8EE4E8);
   static const pink = Color(0xFFF5B0FA);
 
+  static Color cardSurface(Color color) => Color.lerp(
+        color,
+        const Color(0xFFC7BEFF),
+        0.40,
+      )!
+          .withValues(alpha: 0.90);
+
   /// Pastel colours used for project cards and notes (cycled on creation).
    static const cardPalette = <Color>[
     Colors.white,
@@ -49,12 +56,33 @@ class AppTheme {
       );
 }
 
+class AppForeground extends ThemeExtension<AppForeground> {
+  const AppForeground({required this.isLight});
+
+  final bool isLight;
+
+  Color get primary => isLight ? Colors.white : Colors.black87;
+  Color get muted => primary.withValues(alpha: 0.76);
+
+  @override
+  AppForeground copyWith({bool? isLight}) =>
+      AppForeground(isLight: isLight ?? this.isLight);
+
+  @override
+  AppForeground lerp(ThemeExtension<AppForeground>? other, double t) =>
+      other is AppForeground && t >= 0.5 ? other : this;
+}
+
 /// Small helpers so widgets don't repeat `isDark ? a : b` everywhere.
 extension ThemeContext on BuildContext {
   bool get isDark => Theme.of(this).brightness == Brightness.dark;
   Color get panelColor => isDark ? const Color(0xFF1B1C20) : Colors.white;
   Color get borderColor =>
       isDark ? const Color(0xFF2C2D33) : const Color(0xFFE2E0EA);
-  Color get mutedColor => isDark ? Colors.grey.shade500 : Colors.grey.shade600;
-  Color get textColor => isDark ? Colors.white : Colors.black87;
+  Color get mutedColor =>
+      Theme.of(this).extension<AppForeground>()?.muted ??
+      (isDark ? Colors.grey.shade500 : Colors.grey.shade600);
+  Color get textColor =>
+      Theme.of(this).extension<AppForeground>()?.primary ??
+      (isDark ? Colors.white : Colors.black87);
 }

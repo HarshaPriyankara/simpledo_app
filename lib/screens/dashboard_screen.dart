@@ -42,11 +42,14 @@ class DashboardScreen extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.bold,
-                              color: context.mutedColor,
+                              color: context.textColor,
                             ),
                           ),
                           const Spacer(),
                           TextButton.icon(
+                            style: TextButton.styleFrom(
+                              foregroundColor: context.textColor,
+                            ),
                             onPressed: () => showDialog(
                               context: context,
                               builder: (_) => const AddProjectDialog(),

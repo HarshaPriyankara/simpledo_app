@@ -50,7 +50,7 @@ class Sidebar extends StatelessWidget {
                 padding: const EdgeInsets.all(16),
                 child: Text(
                   'SimpleDo v1.0',
-                  style: const TextStyle(fontSize: 11, color: Colors.white),
+                  style: TextStyle(fontSize: 11, color: context.textColor),
                 ),
               ),
           ],
@@ -77,7 +77,7 @@ class _SidebarItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const color = Colors.white;
+    final color = context.textColor;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
       child: Material(

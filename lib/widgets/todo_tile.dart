@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../core/theme.dart';
 import '../core/utils.dart';
 import '../models/task.dart';
 
@@ -28,7 +29,7 @@ class TodoTile extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
         decoration: BoxDecoration(
-          color: color,
+          color: AppColors.cardSurface(color),
           borderRadius: BorderRadius.circular(14),
         ),
         child: Row(
