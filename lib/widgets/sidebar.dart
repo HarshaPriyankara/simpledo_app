@@ -24,43 +24,37 @@ class Sidebar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 200),
-      curve: Curves.easeOut,
-      width: collapsed ? 72 : 200,
-      color: context.panelColor,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Align(
-            alignment: collapsed ? Alignment.center : Alignment.centerRight,
-            child: IconButton(
-              tooltip: collapsed ? 'Expand' : 'Collapse',
-              icon: Icon(collapsed ? Icons.chevron_right : Icons.chevron_left,
-                  size: 20),
-              color: context.mutedColor,
-              onPressed: onToggle,
-            ),
-          ),
-          const SizedBox(height: 12),
-          for (var i = 0; i < _items.length; i++)
-            _SidebarItem(
-              icon: _items[i].$1,
-              label: _items[i].$2,
-              selected: i == selectedIndex,
-              collapsed: collapsed,
-              onTap: () => onSelect(i),
-            ),
-          const Spacer(),
-          if (!collapsed)
-            Padding(
-              padding: const EdgeInsets.all(16),
-              child: Text(
-                'SimpleDo v1.0',
-                style: TextStyle(fontSize: 11, color: context.mutedColor),
+    return GestureDetector(
+      behavior: HitTestBehavior.translucent,
+      onTap: onToggle,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        curve: Curves.easeOut,
+        width: collapsed ? 72 : 200,
+        color: Colors.transparent,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const SizedBox(height: 12),
+            for (var i = 0; i < _items.length; i++)
+              _SidebarItem(
+                icon: _items[i].$1,
+                label: _items[i].$2,
+                selected: i == selectedIndex,
+                collapsed: collapsed,
+                onTap: () => onSelect(i),
               ),
-            ),
-        ],
+            const Spacer(),
+            if (!collapsed)
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Text(
+                  'SimpleDo v1.0',
+                  style: const TextStyle(fontSize: 11, color: Colors.white),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }
@@ -83,7 +77,7 @@ class _SidebarItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = selected ? AppColors.accent : context.mutedColor;
+    const color = Colors.white;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
       child: Material(

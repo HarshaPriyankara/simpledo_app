@@ -20,12 +20,14 @@ class AppState extends ChangeNotifier {
   static const _kLegacyTasks = 'saved_tasks'; // from the first version
   static const _kUserName = 'user_name';
   static const _kDark = 'is_dark';
+  static const _kBackgroundImage = 'background_image_path';
 
   List<Task> _tasks = [];
   List<Project> _projects = [];
   List<Note> _notes = [];
   String _userName = 'Harsha';
   bool _isDark = true;
+  String? _backgroundImagePath;
   String? _selectedProjectId;
 
   // ---------------------------------------------------------------- getters
@@ -33,6 +35,7 @@ class AppState extends ChangeNotifier {
   List<Note> get notes => List.unmodifiable(_notes);
   String get userName => _userName;
   bool get isDark => _isDark;
+  String? get backgroundImagePath => _backgroundImagePath;
   String? get selectedProjectId => _selectedProjectId;
 
   Project? get selectedProject => projectById(_selectedProjectId ?? '');
@@ -87,6 +90,7 @@ class AppState extends ChangeNotifier {
     await _storage.init();
     _userName = _storage.getString(_kUserName) ?? _userName;
     _isDark = _storage.getBool(_kDark) ?? _isDark;
+    _backgroundImagePath = _storage.getString(_kBackgroundImage);
 
     _projects =
         (_storage.readList(_kProjects) ?? []).map(Project.fromJson).toList();
@@ -226,6 +230,17 @@ class AppState extends ChangeNotifier {
   void toggleTheme() {
     _isDark = !_isDark;
     _storage.setBool(_kDark, _isDark);
+    notifyListeners();
+  }
+
+  void setBackgroundImagePath(String? path) {
+    final value = path?.trim();
+    _backgroundImagePath = value == null || value.isEmpty ? null : value;
+    if (_backgroundImagePath == null) {
+      _storage.remove(_kBackgroundImage);
+    } else {
+      _storage.setString(_kBackgroundImage, _backgroundImagePath!);
+    }
     notifyListeners();
   }
 
