@@ -19,7 +19,7 @@ class AppShell extends StatefulWidget {
 
 class _AppShellState extends State<AppShell> {
   int _index = 0;
-  bool _collapsed = false;
+  bool _collapsed = true;
 
   @override
   Widget build(BuildContext context) {
