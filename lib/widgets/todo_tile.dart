@@ -11,6 +11,7 @@ class TodoTile extends StatelessWidget {
     required this.task,
     required this.color,
     required this.onToggle,
+    required this.onEdit,
     required this.onFavorite,
     required this.onDelete,
   });
@@ -18,6 +19,7 @@ class TodoTile extends StatelessWidget {
   final Task task;
   final Color color;
   final VoidCallback onToggle;
+  final VoidCallback onEdit;
   final VoidCallback onFavorite;
   final VoidCallback onDelete;
 
@@ -77,6 +79,15 @@ class TodoTile extends StatelessWidget {
                 task.isFavorite ? Icons.star : Icons.star_border,
                 size: 18,
                 color: task.isFavorite ? Colors.orange.shade800 : Colors.black54,
+              ),
+            ),
+            const SizedBox(width: 6),
+            InkResponse(
+              onTap: onEdit,
+              child: const Icon(
+                Icons.edit_outlined,
+                size: 17,
+                color: Colors.black54,
               ),
             ),
             const SizedBox(width: 8),

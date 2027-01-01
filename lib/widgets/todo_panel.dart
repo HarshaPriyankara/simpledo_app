@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../core/theme.dart';
 import '../core/utils.dart';
+import '../models/task.dart';
 import '../state/app_scope.dart';
 import 'todo_tile.dart';
 
@@ -160,12 +161,137 @@ class _TodoPanelState extends State<TodoPanel> {
                       task: task,
                       color: Color(project?.colorValue ?? AppColors.peach.toARGB32()),
                       onToggle: () => state.toggleTask(task.id),
+                      onEdit: () => showDialog<void>(
+                        context: context,
+                        builder: (_) => _EditTaskDialog(task: task),
+                      ),
                       onFavorite: () => state.toggleFavorite(task.id),
                       onDelete: () => state.deleteTask(task.id),
                     );
                   },
                 ),
         ),
+      ],
+    );
+  }
+}
+
+class _EditTaskDialog extends StatefulWidget {
+  const _EditTaskDialog({required this.task});
+
+  final Task task;
+
+  @override
+  State<_EditTaskDialog> createState() => _EditTaskDialogState();
+}
+
+class _EditTaskDialogState extends State<_EditTaskDialog> {
+  late final TextEditingController _title;
+  late String _projectId;
+  DateTime? _dueDate;
+
+  @override
+  void initState() {
+    super.initState();
+    _title = TextEditingController(text: widget.task.title);
+    _projectId = widget.task.projectId;
+    _dueDate = widget.task.dueDate;
+  }
+
+  @override
+  void dispose() {
+    _title.dispose();
+    super.dispose();
+  }
+
+  Future<void> _pickDate() async {
+    final now = DateTime.now();
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: _dueDate ?? now,
+      firstDate: DateTime(now.year - 10),
+      lastDate: DateTime(now.year + 10),
+    );
+    if (picked != null) setState(() => _dueDate = picked);
+  }
+
+  void _save() {
+    if (_title.text.trim().isEmpty) return;
+    AppScope.read(context).updateTask(
+      widget.task.id,
+      title: _title.text,
+      projectId: _projectId,
+      dueDate: _dueDate,
+    );
+    Navigator.pop(context);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final projects = AppScope.of(context).projects;
+    return AlertDialog(
+      title: const Text('Edit task'),
+      content: SizedBox(
+        width: 360,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              controller: _title,
+              autofocus: true,
+              decoration: const InputDecoration(
+                labelText: 'Task',
+                border: OutlineInputBorder(),
+              ),
+              onSubmitted: (_) => _save(),
+            ),
+            const SizedBox(height: 12),
+            DropdownButtonFormField<String>(
+              initialValue: _projectId,
+              decoration: const InputDecoration(
+                labelText: 'Project',
+                border: OutlineInputBorder(),
+              ),
+              items: [
+                for (final project in projects)
+                  DropdownMenuItem(
+                    value: project.id,
+                    child: Text(project.name),
+                  ),
+              ],
+              onChanged: (value) {
+                if (value != null) setState(() => _projectId = value);
+              },
+            ),
+            const SizedBox(height: 6),
+            Row(
+              children: [
+                TextButton.icon(
+                  onPressed: _pickDate,
+                  icon: const Icon(Icons.event_outlined, size: 18),
+                  label: Text(
+                    _dueDate == null
+                        ? 'Add due date'
+                        : 'Due ${formatDate(_dueDate!)}',
+                  ),
+                ),
+                if (_dueDate != null)
+                  IconButton(
+                    tooltip: 'Remove due date',
+                    onPressed: () => setState(() => _dueDate = null),
+                    icon: const Icon(Icons.close, size: 18),
+                  ),
+              ],
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Cancel'),
+        ),
+        FilledButton(onPressed: _save, child: const Text('Save changes')),
       ],
     );
   }

@@ -35,7 +35,7 @@ class _BudgetScreenState extends State<BudgetScreen> {
 
   Future<void> _addEntry() => showDialog<void>(
         context: context,
-        builder: (_) => const _AddBudgetEntryDialog(),
+        builder: (_) => const AddBudgetEntryDialog(),
       );
 
   String _money(double amount) => 'LKR ${amount.toStringAsFixed(2)}';
@@ -267,14 +267,14 @@ class _BudgetEntryTile extends StatelessWidget {
   }
 }
 
-class _AddBudgetEntryDialog extends StatefulWidget {
-  const _AddBudgetEntryDialog();
+class AddBudgetEntryDialog extends StatefulWidget {
+  const AddBudgetEntryDialog({super.key});
 
   @override
-  State<_AddBudgetEntryDialog> createState() => _AddBudgetEntryDialogState();
+  State<AddBudgetEntryDialog> createState() => _AddBudgetEntryDialogState();
 }
 
-class _AddBudgetEntryDialogState extends State<_AddBudgetEntryDialog> {
+class _AddBudgetEntryDialogState extends State<AddBudgetEntryDialog> {
   static const _expenseCategories = [
     'Food',
     'Transport',

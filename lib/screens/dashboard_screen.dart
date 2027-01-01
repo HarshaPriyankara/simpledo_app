@@ -7,6 +7,7 @@ import '../widgets/color_picker_dialog.dart';
 import '../widgets/project_card.dart';
 import '../widgets/stats_banner.dart';
 import '../widgets/todo_panel.dart';
+import 'budget_screen.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
@@ -46,6 +47,17 @@ class DashboardScreen extends StatelessWidget {
                             ),
                           ),
                           const Spacer(),
+                          TextButton.icon(
+                            style: TextButton.styleFrom(
+                              foregroundColor: context.textColor,
+                            ),
+                            onPressed: () => showDialog<void>(
+                              context: context,
+                              builder: (_) => const AddBudgetEntryDialog(),
+                            ),
+                            icon: const Icon(Icons.payments_outlined, size: 18),
+                            label: const Text('Expense'),
+                          ),
                           TextButton.icon(
                             style: TextButton.styleFrom(
                               foregroundColor: context.textColor,

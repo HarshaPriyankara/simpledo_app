@@ -148,6 +148,21 @@ class AppState extends ChangeNotifier {
     _changed(tasks: true);
   }
 
+  void updateTask(
+    String id, {
+    required String title,
+    required String projectId,
+    required DateTime? dueDate,
+  }) {
+    final cleanTitle = title.trim();
+    if (cleanTitle.isEmpty || projectById(projectId) == null) return;
+    final task = _tasks.firstWhere((task) => task.id == id);
+    task.title = cleanTitle;
+    task.projectId = projectId;
+    task.dueDate = dueDate;
+    _changed(tasks: true);
+  }
+
   void toggleFavorite(String id) {
     final t = _tasks.firstWhere((t) => t.id == id);
     t.isFavorite = !t.isFavorite;
