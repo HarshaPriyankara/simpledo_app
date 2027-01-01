@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../core/theme.dart';
 import '../core/utils.dart';
+import '../models/budget_entry.dart';
 import '../models/note.dart';
 import '../models/project.dart';
 import '../models/task.dart';
@@ -17,6 +18,7 @@ class AppState extends ChangeNotifier {
   static const _kTasks = 'tasks_v2';
   static const _kProjects = 'projects_v2';
   static const _kNotes = 'notes_v2';
+  static const _kBudgetEntries = 'budget_entries_v1';
   static const _kLegacyTasks = 'saved_tasks'; // from the first version
   static const _kUserName = 'user_name';
   static const _kDark = 'is_dark';
@@ -26,6 +28,7 @@ class AppState extends ChangeNotifier {
   List<Task> _tasks = [];
   List<Project> _projects = [];
   List<Note> _notes = [];
+  List<BudgetEntry> _budgetEntries = [];
   String _userName = 'Harsha';
   bool _isDark = true;
   String? _backgroundImagePath;
@@ -35,6 +38,7 @@ class AppState extends ChangeNotifier {
   // ---------------------------------------------------------------- getters
   List<Project> get projects => List.unmodifiable(_projects);
   List<Note> get notes => List.unmodifiable(_notes);
+  List<BudgetEntry> get budgetEntries => List.unmodifiable(_budgetEntries);
   String get userName => _userName;
   bool get isDark => _isDark;
   String? get backgroundImagePath => _backgroundImagePath;
@@ -99,6 +103,9 @@ class AppState extends ChangeNotifier {
     _projects =
         (_storage.readList(_kProjects) ?? []).map(Project.fromJson).toList();
     _notes = (_storage.readList(_kNotes) ?? []).map(Note.fromJson).toList();
+    _budgetEntries = (_storage.readList(_kBudgetEntries) ?? [])
+        .map(BudgetEntry.fromJson)
+        .toList();
 
     final saved =
         _storage.readList(_kTasks) ?? _storage.readList(_kLegacyTasks);
@@ -222,6 +229,43 @@ class AppState extends ChangeNotifier {
     _changed(notes: true);
   }
 
+  // --------------------------------------------------------- budget planner
+  List<BudgetEntry> budgetEntriesForMonth(DateTime month) {
+    final entries = _budgetEntries
+        .where((entry) =>
+            entry.date.year == month.year && entry.date.month == month.month)
+        .toList();
+    entries.sort((a, b) => b.date.compareTo(a.date));
+    return entries;
+  }
+
+  void addBudgetEntry({
+    required String title,
+    required String category,
+    required double amount,
+    required DateTime date,
+    required bool isIncome,
+  }) {
+    final cleanTitle = title.trim();
+    if (cleanTitle.isEmpty || amount <= 0) return;
+    _budgetEntries.add(BudgetEntry(
+      id: newId(),
+      title: cleanTitle,
+      category: category,
+      amount: amount,
+      date: date,
+      isIncome: isIncome,
+    ));
+    _saveBudgetEntries();
+    notifyListeners();
+  }
+
+  void deleteBudgetEntry(String id) {
+    _budgetEntries.removeWhere((entry) => entry.id == id);
+    _saveBudgetEntries();
+    notifyListeners();
+  }
+
   // --------------------------------------------------------------- settings
   void setUserName(String name) {
     final text = name.trim();
@@ -276,4 +320,8 @@ class AppState extends ChangeNotifier {
       _storage.writeList(_kProjects, _projects.map((e) => e.toJson()).toList());
   void _saveNotes() =>
       _storage.writeList(_kNotes, _notes.map((e) => e.toJson()).toList());
+  void _saveBudgetEntries() => _storage.writeList(
+        _kBudgetEntries,
+        _budgetEntries.map((entry) => entry.toJson()).toList(),
+      );
 }

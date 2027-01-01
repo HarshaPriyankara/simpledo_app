@@ -7,6 +7,7 @@ import '../state/app_scope.dart';
 import '../widgets/sidebar.dart';
 import '../widgets/top_bar_actions.dart';
 import '../widgets/window_title_bar.dart';
+import 'budget_screen.dart';
 import 'dashboard_screen.dart';
 import 'notes_screen.dart';
 import 'settings_screen.dart';
@@ -26,7 +27,12 @@ class _AppShellState extends State<AppShell> {
   @override
   Widget build(BuildContext context) {
     final state = AppScope.of(context);
-    final titles = ['Welcome back, ${state.userName}', 'Notes', 'Settings'];
+    final titles = [
+      'Welcome back, ${state.userName}',
+      'Budget planner',
+      'Notes',
+      'Settings',
+    ];
 
     final backgroundPath = state.backgroundImagePath;
     return Scaffold(
@@ -84,7 +90,7 @@ class _AppShellState extends State<AppShell> {
                                     ),
                                     TopBarActions(
                                       onProfileTap: () =>
-                                          setState(() => _index = 2),
+                                          setState(() => _index = 3),
                                     ),
                                   ],
                                 ),
@@ -96,6 +102,7 @@ class _AppShellState extends State<AppShell> {
                                   index: _index,
                                   children: const [
                                     DashboardScreen(),
+                                    BudgetScreen(),
                                     NotesScreen(),
                                     SettingsScreen(),
                                   ],

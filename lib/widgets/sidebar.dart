@@ -18,6 +18,7 @@ class Sidebar extends StatelessWidget {
 
   static const _items = <(IconData, String)>[
     (Icons.dashboard_outlined, 'Dashboard'),
+    (Icons.account_balance_wallet_outlined, 'Budget'),
     (Icons.sticky_note_2_outlined, 'Notes'),
     (Icons.settings_outlined, 'Setting'),
   ];
