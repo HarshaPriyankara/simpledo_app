@@ -14,10 +14,7 @@ class SectionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: AppColors.cardSurface(context.panelColor),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(14),
-        side: BorderSide(color: context.borderColor),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(

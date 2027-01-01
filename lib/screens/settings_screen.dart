@@ -160,16 +160,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             const SizedBox(height: 16),
             SectionCard(
-              title: 'Appearance',
-              child: SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: const Text('Dark mode'),
-                value: state.isDark,
-                onChanged: (_) => state.toggleTheme(),
-              ),
-            ),
-            const SizedBox(height: 16),
-            SectionCard(
               title: 'Data',
               child: Wrap(
                 spacing: 12,

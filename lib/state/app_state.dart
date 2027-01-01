@@ -37,6 +37,7 @@ class AppState extends ChangeNotifier {
 
   // ---------------------------------------------------------------- getters
   List<Project> get projects => List.unmodifiable(_projects);
+  List<Task> get allTasks => List.unmodifiable(_tasks);
   List<Note> get notes => List.unmodifiable(_notes);
   List<BudgetEntry> get budgetEntries => List.unmodifiable(_budgetEntries);
   String get userName => _userName;
